@@ -169,6 +169,30 @@ def test_importer_verifier_falls_back_to_confidence():
     assert abs(out[0]["score"] - 0.85) < 1e-9
 
 
+def test_importer_anchor_correct_is_state_not_index():
+    """E04 regression (2026-11-17): `correct` must hold the *state value*
+    of correct steps, not their indices. Evidence: generate_anchor_rows
+    emits steps=[1,2,3,4], correct=[4] — step index 3, state value 4.
+    The importer used to emit indices, so the anchor metric (which tests
+    `state in correct`) saw an empty correct set for imported real data.
+    """
+    from lhr_tools.io.importer import to_anchor_rows
+    from lhr_tools.metrics.anchor import Trajectory, _is_anchored
+    rows = [
+        {"trajectory_id": "t", "step_type": "hypothesis", "is_correct": False},
+        {"trajectory_id": "t", "step_type": "hypothesis", "is_correct": False},
+        {"trajectory_id": "t", "step_type": "hypothesis", "is_correct": True},
+    ]
+    out = to_anchor_rows(rows)
+    # correct step sits at INDEX 2 but its binary STATE value is 1.
+    assert out == [{"steps": [0, 0, 1], "correct": [1]}], f"correct is not a state: {out}"
+    # With the fix: all-wrong from early → anchored; mixed → not.
+    wrong = Trajectory([0, 0, 0], frozenset({1}))
+    mixed = Trajectory([0, 0, 1], frozenset({1}))
+    assert _is_anchored(wrong), "RED: all-wrong trajectory must anchor"
+    assert not _is_anchored(mixed), "GREEN: mixed trajectory must not anchor"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items())
              if k.startswith("test_") and callable(v)]

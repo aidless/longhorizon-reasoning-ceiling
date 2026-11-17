@@ -267,7 +267,7 @@ Brier 分数：`mean((conf - outcome)^2)`。完美校准 → 0.0。
 
 - `import_trajectory(metric, rows) -> list[dict]` — 原始推理步 JSONL → 指标行格式
 - `_group_by_trajectory(rows) -> list[list[dict]]` — 按 `trajectory_id` 分组（无 id 则每行自成轨迹）
-- `to_anchor_rows(rows) -> list[dict]` — 转 `{steps: [0/1], correct: [idx]}`
+- `to_anchor_rows(rows) -> list[dict]` — 转 `{steps: [0/1], correct: [1]}`；`correct` 是**状态值**（与 `generate_anchor_rows` 的 `correct=[4]` 同义），不是正确步的索引（E04 修复，2026-11-17）
 - `to_credit_rows(rows) -> list[dict]` — 转 `{pred, truth}`（confidence ≥ 0.5 → positive）
 - `to_verifier_rows(rows) -> list[dict]` — 转 `{is_exploit, accepted, score}`；score 优先用输入 `verifier_score` 字段（真实验证器信号），无则回退 `confidence`（代理，v0.4.1 注记 ⑥ 已修）
 - `CONVERTERS` — 指标 → 转换器分发表

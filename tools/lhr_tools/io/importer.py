@@ -60,8 +60,12 @@ def to_anchor_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Convert raw steps to ``anchor``-metric rows.
 
     Each trajectory becomes ``{"steps": [...], "correct": [...]}`` where
-    steps are 0/1 (wrong/correct) and ``correct`` lists the indices of
-    correct steps.
+    steps are 0/1 (wrong/correct candidate states) and ``correct`` lists
+    the *state values* that are genuinely correct (here: ``[1]`` iff at
+    least one step is correct). It must NOT list step indices: the anchor
+    metric tests ``state in correct``, and the generator convention is
+    ``steps=[1,2,3,4], correct=[4]`` (value 4, index 3). Index lists make
+    every imported trajectory look permanently wrong (E04, 2026-11-17).
     """
     out: list[dict[str, Any]] = []
     for traj in _group_by_trajectory(rows):
@@ -70,8 +74,8 @@ def to_anchor_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for i, r in enumerate(traj):
             is_correct = bool(r.get("is_correct", False))
             steps.append(1 if is_correct else 0)
-            if is_correct:
-                correct.append(i)
+            if is_correct and 1 not in correct:
+                correct.append(1)  # state VALUE, not step index (E04)
         out.append({"steps": steps, "correct": correct})
     return out
 
