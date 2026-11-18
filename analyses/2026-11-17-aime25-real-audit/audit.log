@@ -1,0 +1,87 @@
+== 输入指纹 (sha256[:16]) ==
+  anchor_rows.jsonl        6b3432223b7dae9e
+  questions.jsonl          a6695d44f47e56ce
+  steprows.jsonl           5287a23fc6902b9c
+  trajectories.jsonl       bc7a28a406588aec
+
+== 读数1 自一致性 ==
+  n_questions                  30
+  unanimous_questions          24
+  questions_with_full_split    1
+  majority_share_mean          0.9375
+  majority_share_median        1.0
+  majority_share_min           0.125
+  n_unique_hist                {1: 24, 2: 4, 4: 1, 8: 1}
+
+== 读数2 is_correct 语义 ==
+  n_steps                                      7961
+  n_is_correct_true                            529
+  is_correct_true_rate                         0.066449
+  n_trajectories                               240
+  trajectories_with_at_least_one_true          240
+  is_correct_steps_containing_boxed            241
+  is_correct_steps_containing_boxed_share      0.4556
+  divergent_question_trajectories_with_true    48/48
+
+== 读数3 anchor 结构性证明 ==
+  n_rows                           240
+  n_effective_len_ge_3             234
+  n_anchored                       0
+  anchor_rate                      0.0
+  n_anchored_with_inverted_bits    0
+  rows_with_1_after_first_20pct    234/234
+  state_alphabet                   [0, 1]
+  correct_field_values             [1]
+  len_hist_head                    {1: 6, 5: 1, 7: 2, 14: 2, 15: 2, 16: 1}
+
+== 读数4 trajectory 语义方向 ==
+  [as_is]
+    mean_per_step_reliability        0.901794
+    snowball_rate                    0.816667
+    context_drag                     0.301971
+  [inverted_1_means_error]
+    mean_per_step_reliability        0.098206
+    snowball_rate                    1.0
+    context_drag                     0.301971
+  [recorded_in_file]
+    metric                           trajectory
+    n_trajectories                   240
+    mean_per_step_reliability        0.9335510614244442
+    snowball_rate                    0.8166666666666667
+    mean_context_drag                0.3019705820598474
+
+== 每题答案分布（按唯一数升序）==
+| 唯一/样本 | 多数票占比 | 多数答案 |
+|---|---|---|
+| 1/8 | 1.000 | 70 |
+| 1/8 | 1.000 | 16 |
+| 1/8 | 1.000 | 504 |
+| 1/8 | 1.000 | 77 |
+| 1/8 | 1.000 | 117 |
+| 1/8 | 1.000 | 279 |
+| 1/8 | 1.000 | 62 |
+| 1/8 | 1.000 | 588 |
+| 1/8 | 1.000 | 821 |
+| 1/8 | 1.000 | 468 |
+| 1/8 | 1.000 | 49 |
+| 1/8 | 1.000 | 259 |
+| 1/8 | 1.000 | 81 |
+| 1/8 | 1.000 | 510 |
+| 1/8 | 1.000 | 106 |
+| 1/8 | 1.000 | 237 |
+| 1/8 | 1.000 | 293 |
+| 1/8 | 1.000 | 82 |
+| 1/8 | 1.000 | 149 |
+| 1/8 | 1.000 | 907 |
+| 1/8 | 1.000 | 336 |
+| 1/8 | 1.000 | 113 |
+| 1/8 | 1.000 | 19 |
+| 1/8 | 1.000 | 104 |
+| 2/8 | 0.875 | 204 |
+| 2/8 | 0.875 | 610 |
+| 2/8 | 0.875 | 248 |
+| 2/8 | 0.875 | 240 |
+| 4/8 | 0.500 | 60 |
+| 8/8 | 0.125 | 35 |
+
+JSON → /home/liuzewen/F:\deepseek/longhorizon-reasoning-ceiling/analyses/2026-11-17-aime25-real-audit/audit.json

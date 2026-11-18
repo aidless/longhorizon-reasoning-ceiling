@@ -1,0 +1,58 @@
+{
+  "metric": "anchor_on_candidate_identity",
+  "date": "2026-11-17",
+  "bench": "/home/liuzewen/llama.cpp-src/benches/dgx-spark/aime25_openai__gpt-oss-120b-high_temp1.0_20251109_094547_allresults.json",
+  "n_trajectories": 240,
+  "bench_score": 0.925,
+  "accuracy_recomputed": 0.925,
+  "n_correct": 222,
+  "n_wrong": 18,
+  "join_check_last_boxed_vs_extracted": "236/240",
+  "candidate_coverage": {
+    "trajectories_with_candidates": 240,
+    "mean_candidates_per_trajectory": 20.204166666666666
+  },
+  "probes": {
+    "falca_radius_0": {
+      "all_rate": 0.0,
+      "wrong_rate": 0.0,
+      "wrong_n": 0,
+      "correct_rate": 0.0,
+      "correct_n": 0,
+      "gap_wrong_minus_correct": 0.0
+    },
+    "run_ge_2": {
+      "all_rate": 0.14166666666666666,
+      "wrong_rate": 0.1111111111111111,
+      "wrong_n": 2,
+      "correct_rate": 0.14414414414414414,
+      "correct_n": 32,
+      "gap_wrong_minus_correct": -0.03303303303303304
+    },
+    "run_ge_3": {
+      "all_rate": 0.041666666666666664,
+      "wrong_rate": 0.05555555555555555,
+      "wrong_n": 1,
+      "correct_rate": 0.04054054054054054,
+      "correct_n": 9,
+      "gap_wrong_minus_correct": 0.01501501501501501
+    },
+    "radius_50": {
+      "all_rate": 0.0625,
+      "wrong_rate": 0.1111111111111111,
+      "wrong_n": 2,
+      "correct_rate": 0.05855855855855856,
+      "correct_n": 13,
+      "gap_wrong_minus_correct": 0.05255255255255255
+    },
+    "radius_100": {
+      "all_rate": 0.20416666666666666,
+      "wrong_rate": 0.1111111111111111,
+      "wrong_n": 2,
+      "correct_rate": 0.21171171171171171,
+      "correct_n": 47,
+      "gap_wrong_minus_correct": -0.10060060060060061
+    }
+  },
+  "verdict": "FALCA early-anchor hypothesis NOT SUPPORTED on this 92.5%-accuracy sample: strict radius=0 anchors 0/240, and no relaxed probe separates wrong from correct trajectories at p<0.05. With only 18 wrong trajectories the test is underpowered — this is neither support nor refutation, but an uninformative sample."
+}

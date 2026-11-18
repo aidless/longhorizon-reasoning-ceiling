@@ -80,6 +80,58 @@ def to_anchor_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def to_trajectory_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Convert raw steps to ``trajectory``-metric rows.
+
+    Emits ``{"steps": [...]}`` in the *trajectory* metric's native encoding:
+    ``1 = error step``, ``0 = clean step`` — the opposite direction from
+    :func:`to_anchor_rows`, which encodes ``1 = correct`` because the anchor
+    metric compares *state values* against a ``correct`` set.
+
+    The two encodings are not interchangeable (2026-11-17): feeding anchor
+    rows to ``trajectory`` inverts ``per_step_reliability`` and turns
+    ``snowball_rate`` into its complement. Callers that already hold
+    anchor-encoded rows must use ``lhr-tools trajectory --encoding correct``.
+    """
+    out: list[dict[str, Any]] = []
+    for traj in _group_by_trajectory(rows):
+        steps = [0 if bool(r.get("is_correct", False)) else 1 for r in traj]
+        out.append({"steps": steps})
+    return out
+
+
+def to_state_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Convert raw steps to ``anchor``-metric rows with *candidate identity*.
+
+    This is the E1 fix (2026-11-17): :func:`to_anchor_rows` collapses every
+    step to 0/1, so an early wrong candidate is indistinguishable from an
+    early clean step and the anchor rate is structurally forced to 0 no
+    matter how the data behaves. Here each step keeps the numeric value it
+    is actually working with (:mod:`lhr_tools.io.state`), and ``correct``
+    holds the trajectory's gold answer.
+
+    Steps with no extractable candidate are dropped from the sequence —
+    they carry no state to compare. Rows must supply ``step_text``; the
+    gold answer comes from a ``gold`` field on any row of the trajectory
+    (callers join it in from the question table).
+    """
+    from .state import extract_state_value, normalize_answer
+
+    out: list[dict[str, Any]] = []
+    for traj in _group_by_trajectory(rows):
+        steps: list[str] = []
+        gold: str | None = None
+        for r in traj:
+            if gold is None and r.get("gold") is not None:
+                gold = normalize_answer(r.get("gold"))
+            value = extract_state_value(r.get("step_text"))
+            if value is not None:
+                steps.append(value)
+        correct = [gold] if gold is not None else []
+        out.append({"steps": steps, "correct": correct})
+    return out
+
+
 def to_credit_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Convert raw steps to ``credit``-metric rows.
 
@@ -127,6 +179,7 @@ def to_verifier_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 # Metric → converter dispatch.
 CONVERTERS = {
     "anchor": to_anchor_rows,
+    "trajectory": to_trajectory_rows,
     "credit": to_credit_rows,
     "verifier": to_verifier_rows,
 }

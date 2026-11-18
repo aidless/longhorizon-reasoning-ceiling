@@ -227,14 +227,24 @@ def _cmd_import(args: argparse.Namespace) -> int:
 
 
 def _cmd_trajectory(args: argparse.Namespace) -> int:
-    """Trajectory-level diagnostics (C1, v0.5)."""
+    """Trajectory-level diagnostics (C1, v0.5).
+
+    ``--encoding`` declares what the input's ``1`` means. The metric layer
+    is written for ``1 = error step``; ``--encoding correct`` (the anchor
+    importer's convention, where ``1 = correct``) flips the input first.
+    Before this flag existed the two conventions were silently mixed and
+    ``snowball_rate`` came out as the complement of the truth (2026-11-17).
+    """
     from lhr_tools.io.jsonl import read_jsonl
     from lhr_tools.metrics import trajectory
 
     rows = read_jsonl(args.input)
     trajectories = [r["steps"] for r in rows]
+    if args.encoding == "correct":
+        trajectories = [[1 - int(s) for s in t] for t in trajectories]
     result = {
         "metric": "trajectory",
+        "encoding": args.encoding,
         "n_trajectories": len(trajectories),
         "mean_per_step_reliability": trajectory.per_step_reliability(
             [s for t in trajectories for s in t]),
@@ -354,7 +364,8 @@ def build_parser() -> argparse.ArgumentParser:
     cf.set_defaults(func=_cmd_config)
 
     imp = sub.add_parser("import", help="import raw reasoning trajectory JSONL")
-    imp.add_argument("metric", choices=["anchor", "credit", "verifier"],
+    imp.add_argument("metric",
+                     choices=["anchor", "trajectory", "credit", "verifier"],
                      help="target metric row format")
     imp.add_argument("input", help="raw trajectory JSONL (step rows)")
     imp.add_argument("--output", required=True, help="output metric-row JSONL")
@@ -362,6 +373,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     tj = sub.add_parser("trajectory", help="trajectory-level diagnostics")
     tj.add_argument("input", help="JSONL with {steps: [0/1,...]}")
+    tj.add_argument("--encoding", choices=["error", "correct"], default="error",
+                    help="meaning of 1 in the input steps (default: error)")
     tj.set_defaults(func=_cmd_trajectory)
 
     cal = sub.add_parser("calibration", help="verifier / predictor calibration")
