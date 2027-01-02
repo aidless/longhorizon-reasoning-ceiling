@@ -10,7 +10,7 @@ It does not define this predicate. See FAILURE_MODES.md.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Sequence
 
 

@@ -1,6 +1,6 @@
 # lhr_tools — 长程推理评估工具链（工程架构）
 
-STATUS: WORK-IN-PROGRESS — not A yet. package version 0.5.1. 13 CLI commands. 72/72 pytest tests, checked by `tests/test_drift.py`. This package runs synthetic JSONL and scalar parameters. It does not report a measured ceiling on a live model. See the repository `FAILURE_MODES.md`.
+STATUS: WORK-IN-PROGRESS — not A yet. package version 0.5.1. 13 CLI commands. 77/77 pytest tests, checked by `tests/test_drift.py`. This package runs synthetic JSONL and scalar parameters. It does not report a measured ceiling on a live model. See the repository `FAILURE_MODES.md`.
 
 ## 项目定位
 

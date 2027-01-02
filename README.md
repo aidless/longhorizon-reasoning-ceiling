@@ -24,7 +24,7 @@ STATUS: WORK-IN-PROGRESS — not A yet. A passing toolchain is not a research co
 | --- | --- |
 | package version 0.5.1 | `tools/pyproject.toml` and `lhr_tools.__version__` |
 | 13 CLI commands | subcommands of `lhr-tools` |
-| 72/72 | module-level `test_*` functions under `tools/tests/` |
+| 77/77 | module-level `test_*` functions under `tools/tests/` |
 
 `tools/tests/test_drift.py` fails if a README above drifts from those three facts.
 
@@ -72,3 +72,5 @@ tools/                    lhr-tools package, tests, API notes
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+[Earlier technical notes and dated results](https://github.com/aidless/longhorizon-reasoning-ceiling/blob/42f4191abe5f82bcbc96cba59773d2b3ea7fafd8/README.md)
